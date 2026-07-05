@@ -7,8 +7,8 @@ Bu dosya, projenin faz bazlı ilerlemesini ve tamamlanan adımları takip eder.
 | Faz | Açıklama | Durum | Tarih | Notlar |
 |---|---|---|---|---|
 | **Phase 0** | Repo, Güvenlik Kuralları & Config Şablonları | [x] Tamamlandı | 2026-07-06 | Repo yapısı, CLAUDE.md, AGENTS.md, README.md, .env.example, .gitattributes ve git init tamamlandı. |
-| **Phase 1** | Core Tipler, Config & Logging | [/] İlerliyor | 2026-07-06 | Başlandı. |
-| **Phase 2** | Event Bus + Storage | [ ] Beklemede | | |
+| **Phase 1** | Core Tipler, Config & Logging | [x] Tamamlandı | 2026-07-06 | Pydantic modelleri, Decimal araçları, config loader (YAML/env overrides/safety guards), structured logging (redactor/setup), ve event bus yazıldı. |
+| **Phase 2** | Event Bus + Storage | [/] İlerliyor | 2026-07-06 | Event bus (asyncio.Queue) tamamlandı. |
 | **Phase 3** | Market Data Collector | [ ] Beklemede | | |
 | **Phase 4** | Portfolio / Accounting | [ ] Beklemede | | |
 | **Phase 5** | Risk Engine v1 | [ ] Beklemede | | |
@@ -33,5 +33,16 @@ Bu dosya, projenin faz bazlı ilerlemesini ve tamamlanan adımları takip eder.
 - `.env.example` ve `.gitattributes` dosyaları oluşturuldu.
 - `git init` yapıldı ve ilk commit atıldı.
 - `docs/` klasörü altına `architecture.md`, `risk_model.md`, `order_state_machine.md`, `backtest_caveats.md` ve `live_transition_checklist.md` mimari dökümanları yazıldı.
-- Phase 0 tamamlandı, Phase 1'e başlandı.
+- Phase 0 tamamlandı.
+- **Phase 1 (Core Tipler, Config & Logging)** tamamlandı:
+  - `StrEnum` tabanlı platform tip tanımları (`types.py`) ve `Decimal` yuvarlama/dönüştürme araçları (`decimal_utils.py`) implemente edildi.
+  - UUID ve UTC timestamp barındıran immutable `BaseEvent` ve tüm piyasa, sinyal, risk, emir, sistem veri modelleri Pydantic v2 ile yazıldı.
+  - Clock drift ve event replay için mocklanabilir `Clock` altyapısı kuruldu.
+  - Güvenli config yükleyici (`loader.py`); YAML birleştirme, çevre değişkeni ezmesi ve canlı işlem korumaları (live_unlock_required vb.) ile yazıldı.
+  - API anahtarlarını maskeleyen regex tabanlı structlog redactor processor'ü ve JSON formatlı logging sistemi kuruldu.
+  - asyncio.Queue tabanlı backpressure ve drop policies destekleyen `EventBus` yazıldı.
+  - `scripts/health_check.py` ASCII tabanlı olarak Windows uyumlu hale getirilip doğrulandı.
+  - 27 adet pytest unit testi yazıldı ve hepsi başarıyla geçti (%100 yeşil).
+  - Ruff ve Pyright statik analiz aşamaları (0 hata) başarıyla tamamlandı.
+- Phase 2'ye başlandı.
 
