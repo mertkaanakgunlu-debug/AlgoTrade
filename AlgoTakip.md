@@ -6,8 +6,8 @@ Bu dosya, projenin faz bazlı ilerlemesini ve tamamlanan adımları takip eder.
 
 | Faz | Açıklama | Durum | Tarih | Notlar |
 |---|---|---|---|---|
-| **Phase 0** | Repo, Güvenlik Kuralları & Config Şablonları | [/] İlerliyor | 2026-07-06 | Repo yapısı, CLAUDE.md, AGENTS.md, README.md tamamlandı. |
-| **Phase 1** | Core Tipler, Config & Logging | [ ] Beklemede | | |
+| **Phase 0** | Repo, Güvenlik Kuralları & Config Şablonları | [x] Tamamlandı | 2026-07-06 | Repo yapısı, CLAUDE.md, AGENTS.md, README.md, .env.example, .gitattributes ve git init tamamlandı. |
+| **Phase 1** | Core Tipler, Config & Logging | [/] İlerliyor | 2026-07-06 | Başlandı. |
 | **Phase 2** | Event Bus + Storage | [ ] Beklemede | | |
 | **Phase 3** | Market Data Collector | [ ] Beklemede | | |
 | **Phase 4** | Portfolio / Accounting | [ ] Beklemede | | |
@@ -30,3 +30,8 @@ Bu dosya, projenin faz bazlı ilerlemesini ve tamamlanan adımları takip eder.
 - `pyproject.toml`, `.python-version`, `ruff.toml` ve `pyrightconfig.json` araç ayarları tamamlandı.
 - `CLAUDE.md` ve `AGENTS.md` güvenlik ve geliştirici kuralları yazıldı.
 - `README.md` oluşturuldu.
+- `.env.example` ve `.gitattributes` dosyaları oluşturuldu.
+- `git init` yapıldı ve ilk commit atıldı.
+- `docs/` klasörü altına `architecture.md`, `risk_model.md`, `order_state_machine.md`, `backtest_caveats.md` ve `live_transition_checklist.md` mimari dökümanları yazıldı.
+- Phase 0 tamamlandı, Phase 1'e başlandı.
+
