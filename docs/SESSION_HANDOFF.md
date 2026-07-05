@@ -3,33 +3,29 @@
 ## Overview
 - **Current Phase**: Phase 2 — Event Bus + Storage
 - **Completed Phases**: Phase 0 (Repo Setup), Phase 1 (Core Types, Config & Logging)
-- **Last Completed Task**: Task 2.1 — Async Event Bus (implemented in Phase 1 as `src/algotrade/events/bus.py` with tests).
-- **Latest Commit Hash**: `8d325ee`
+- **Last Completed Task**: Task 2.2 — NDJSON Event Writer (implemented in `src/algotrade/storage/writer.py` with tests).
+- **Latest Commit Hash**: `f12ad07`
 - **Git Status**: Clean (`nothing to commit, working tree clean`).
 
 ## Files Created/Modified Recently
-- `src/algotrade/common/types.py` (updated to use `StrEnum`)
-- `src/algotrade/common/clock.py` (added `__test__ = False` to TestClock)
-- `src/algotrade/config/loader.py` (fixed E501 length and S105 password check warnings)
-- `src/algotrade/logging/setup.py` (fixed RUF005 list unpacking)
-- `src/algotrade/events/bus.py` (finalized EventBus code with drop policies)
-- `tests/unit/test_event_bus.py` (wrote event bus subscription and routing tests)
-- `scripts/health_check.py` (replaced Unicode checkmarks with ASCII `[OK]` for Windows compatibility)
+- `src/algotrade/storage/writer.py` (implemented NDJSONEventWriter)
+- `tests/unit/test_storage.py` (unit tests for NDJSONEventWriter)
+- `docs/CURRENT_PHASE.md` (marked Task 2.2 complete, added Task 2.3 criteria)
+- `docs/SESSION_HANDOFF.md` (this file)
 
 ## Testing Status
-- **Tests Run**: 27 unit tests executed via `pytest`.
-- **Results**: 27 passed, 0 failed, 0 warnings (100% green).
+- **Tests Run**: 31 unit tests executed via `pytest`.
+- **Results**: 31 passed, 0 failed, 0 warnings (100% green).
 - **Static Analysis**: `ruff check` passes cleanly. `pyright` checks pass cleanly with 0 errors/warnings.
 - **Known Issues**: None.
 
 ## Next Exact Task
-Implement **Task 2.2 — NDJSON Event Writer** under `src/algotrade/storage/writer.py`.
+Implement **Task 2.3 — NDJSON Event Reader & Replay** under `src/algotrade/storage/reader.py`.
 
-### Task 2.2 Requirements:
-- Write events passing through the event bus to date-partitioned NDJSON files.
-- Organize output paths as: `<data_dir>/normalized/<exchange>/<symbol>/yyyy-mm-dd.ndjson`.
-- Implement write buffering, periodically flushing to disk.
-- Include unit tests verifying that events are correctly serialized and appended.
+### Task 2.3 Requirements:
+- Replay events from normalized NDJSON partition files back to the EventBus.
+- Control replay speed (spacing events chronologically vs. maximum speed).
+- SQLite metadata discovery layer for rapid lookup of recorded partitions.
 
 ## Files to Read First
 1. [bus.py](file:///C:/Users/mertk/Desktop/AlgoTrade/src/algotrade/events/bus.py) (understand how subscribers get queues)

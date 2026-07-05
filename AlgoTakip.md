@@ -8,7 +8,7 @@ Bu dosya, projenin faz bazlı ilerlemesini ve tamamlanan adımları takip eder.
 |---|---|---|---|---|
 | **Phase 0** | Repo, Güvenlik Kuralları & Config Şablonları | [x] Tamamlandı | 2026-07-06 | Repo yapısı, CLAUDE.md, AGENTS.md, README.md, .env.example, .gitattributes ve git init tamamlandı. |
 | **Phase 1** | Core Tipler, Config & Logging | [x] Tamamlandı | 2026-07-06 | Pydantic modelleri, Decimal araçları, config loader (YAML/env overrides/safety guards), structured logging (redactor/setup), ve event bus yazıldı. |
-| **Phase 2** | Event Bus + Storage | [/] İlerliyor | 2026-07-06 | Event bus (asyncio.Queue) tamamlandı. |
+| **Phase 2** | Event Bus + Storage | [/] İlerliyor | 2026-07-06 | Event bus (asyncio.Queue) ve NDJSON Event Writer tamamlandı. |
 | **Phase 3** | Market Data Collector | [ ] Beklemede | | |
 | **Phase 4** | Portfolio / Accounting | [ ] Beklemede | | |
 | **Phase 5** | Risk Engine v1 | [ ] Beklemede | | |
@@ -53,5 +53,12 @@ Bu dosya, projenin faz bazlı ilerlemesini ve tamamlanan adımları takip eder.
   - `docs/FILE_INDEX.md`: Dosya dizini haritası.
   - `.agents/skills/algotrade-dev/SKILL.md`: Projeye özel Antigravity beceri dosyası.
   - `AGENTS.md` güncellendi ve kalıcı ajan kuralları eklendi.
+- **Task 2.2 (NDJSON Event Writer)** tamamlandı:
+  - `src/algotrade/storage/writer.py` altında `NDJSONEventWriter` sınıfı sıfırdan implemente edildi.
+  - EventBus wildcard (`*`) aboneliği ile tüm eventleri yakalama, thread-safe bellek içi ara bellek (buffer), ve `asyncio.to_thread` ile asenkron disk yazma özellikleri eklendi.
+  - Sinyal ve piyasa verileri için otomatik date ve exchange/symbol bazlı dosya bölümleme (partitioning) sağlandı.
+  - Sistem durdurulduğunda ara bellekte kalan verilerin tamamını diske yazan (draining) yapı kuruldu.
+  - Disk hatalarına karşı dayanıklılık (resilience) sağlandı.
+  - `tests/unit/test_storage.py` ile unit test kapsamı sağlandı.
 
 

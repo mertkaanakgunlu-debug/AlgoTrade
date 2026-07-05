@@ -8,20 +8,19 @@ This phase covers setting up the core messaging backbone and the persistence lay
 - **Task 2.1 — Async Event Bus**: Fully implemented in [bus.py](file:///C:/Users/mertk/Desktop/AlgoTrade/src/algotrade/events/bus.py) with typed channels, wildcard dispatching, subscription queues, and drop-oldest drop policy on queue full.
 - Wrote full unit test coverage under [test_event_bus.py](file:///C:/Users/mertk/Desktop/AlgoTrade/tests/unit/test_event_bus.py).
 
+- **Task 2.2 — NDJSON Event Writer**: Fully implemented in [writer.py](file:///c:/Users/mertk/Desktop/AlgoTrade/src/algotrade/storage/writer.py) with buffered writing, date-partitioned file structure, background thread writes via `asyncio.to_thread`, queue draining on shutdown, and resilience to file system failures.
+- Wrote full unit test coverage under [test_storage.py](file:///c:/Users/mertk/Desktop/AlgoTrade/tests/unit/test_storage.py).
+
 ## In-Progress Task
-- None (Phase 1 completed, context system setup in progress).
+- None
 
 ## Next Exact Task
-- **Task 2.2 — NDJSON Event Writer**
+- **Task 2.3 — NDJSON Event Reader & Replay**
 
-## Acceptance Criteria for Task 2.2
-1. **Serialization**: Events published to the event bus must be correctly serialized to newline-delimited JSON (NDJSON) files.
-2. **File Paths**: Log files must be structured and partitioned by date:
-   `{data_dir}/normalized/{exchange}/{symbol}/yyyy-mm-dd.ndjson`
-   If an event is global (e.g. `SystemStateEvent`), place it in `{data_dir}/system/yyyy-mm-dd.ndjson`.
-3. **Buffering**: Implement an async buffer that periodically flushes written events to disk to prevent disk thrashing.
-4. **Resilience**: The writer must handle concurrent write workloads and recover gracefully from disk-write failures without throwing unhandled exceptions that halt the main loop.
-5. **Quality Gates**: Ruff, Pyright, and Pytest must run clean (0 warnings/errors) with at least 90% unit test coverage on the writer.
+## Acceptance Criteria for Task 2.3
+1. **Replay Ability**: Events must be read back from the partitioned NDJSON files and dispatched back to the event bus in original order and chronological spacing (or fast-forward mode).
+2. **SQLite Metadata**: Track partition files and date ranges in SQLite for rapid metadata discovery and schema versioning checks.
+3. **Quality Gates**: Ruff, Pyright, and Pytest must run clean (0 warnings/errors) with robust test coverage.
 
 ## Relevant Files for the Next Task
 - [settings.py](file:///C:/Users/mertk/Desktop/AlgoTrade/src/algotrade/config/settings.py) (needs to define storage paths)

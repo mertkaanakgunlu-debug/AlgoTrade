@@ -47,7 +47,9 @@ This index maps existing files and planned directories to prevent unnecessary fo
 - `src/algotrade/oms/`: planned / not implemented yet. Order lifecycle transition manager.
 - `src/algotrade/execution/`: planned / not implemented yet. Adapters for paper and Binance testnet APIs.
 - `src/algotrade/portfolio/`: planned / not implemented yet. Balances, positions, realized/unrealized PnL.
-- `src/algotrade/storage/`: planned / not implemented yet. NDJSON log writer and replay reader.
+- `src/algotrade/storage/`: package containing persistent data adapters.
+  - [writer.py](file:///C:/Users/mertk/Desktop/AlgoTrade/src/algotrade/storage/writer.py): persistent date-partitioned NDJSON writer for all events.
+  - Reader & Replay: planned / not implemented yet.
 - `src/algotrade/backtest/`: planned / not implemented yet. Historical event loop replay backtester.
 - `src/algotrade/paper/`: planned / not implemented yet. Paper trading pipeline coordinator.
 - `src/algotrade/monitoring/`: planned / not implemented yet. System performance and latency tracker.
@@ -64,6 +66,7 @@ This index maps existing files and planned directories to prevent unnecessary fo
 - `tests/unit/test_events.py`: Unit tests validating Pydantic serialization roundtrip, types, and model immutability.
 - `tests/unit/test_ids.py`: Unit tests validating order and correlation ID generation formats.
 - `tests/unit/test_secret_redaction.py`: Unit tests validating sensitive string replacement and dictionary key mask logs.
+- [test_storage.py](file:///C:/Users/mertk/Desktop/AlgoTrade/tests/unit/test_storage.py): Unit tests verifying NDJSONEventWriter file paths, buffering, draining, and error tolerance.
 - `tests/integration/`: planned / not implemented yet.
 - `tests/replay/`: planned / not implemented yet.
 - `tests/e2e/`: planned / not implemented yet.
