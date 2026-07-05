@@ -4,7 +4,7 @@
 - **Current Phase**: Phase 2 — Event Bus + Storage
 - **Completed Phases**: Phase 0 (Repo Setup), Phase 1 (Core Types, Config & Logging)
 - **Last Completed Task**: Task 2.2 — NDJSON Event Writer (implemented in `src/algotrade/storage/writer.py` with tests).
-- **Latest Commit Hash**: `f12ad07`
+- **Latest Commit Hash**: `25a0f5a`
 - **Git Status**: Clean (`nothing to commit, working tree clean`).
 
 ## Files Created/Modified Recently
