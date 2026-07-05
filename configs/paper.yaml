@@ -1,0 +1,12 @@
+# Paper Trading Overrides
+# Extends configs/default.yaml
+
+system_mode: "paper"
+
+exchange:
+  mode: "paper"
+
+risk:
+  # Relaxed parameters for paper environment testing
+  max_orders_per_minute: 30
+  max_open_orders: 10

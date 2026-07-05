@@ -1,0 +1,52 @@
+# Base Configuration for AlgoTrade Platform
+# Default values used unless overridden
+
+app_name: "algotrade"
+live_trading: false
+live_unlock_required: true
+system_mode: "paper"
+
+exchange:
+  name: "binance"
+  mode: "paper"
+  symbols:
+    - "BTC/USDT"
+  testnet_base_url: "https://testnet.binance.vision"
+  testnet_ws_url: "wss://testnet.binance.vision/ws"
+  supported_testnet_streams:
+    - "trade"
+    - "kline"
+    - "ticker"
+    - "depth"
+
+fees:
+  maker_fee_rate: 0.001
+  taker_fee_rate: 0.001
+  fee_currency: "USDT"
+
+risk:
+  max_daily_loss: 100.0
+  max_position_notional: 500.0
+  max_position_notional_per_symbol: 500.0
+  max_position_notional_per_strategy: 500.0
+  max_order_notional: 200.0
+  max_open_orders: 5
+  max_orders_per_minute: 10
+  max_consecutive_losses: 5
+  min_account_balance: 50.0
+  max_data_staleness_ms: 5000
+  max_exchange_errors: 10
+  max_leverage: 1.0
+  kill_switch_enabled: false
+
+storage:
+  data_dir: "data"
+  format: "ndjson"
+  metadata_db: "data/metadata.db"
+  schema_version: 1
+
+logging:
+  level: "INFO"
+  format: "json"
+  log_dir: "logs"
+  redact_secrets: true

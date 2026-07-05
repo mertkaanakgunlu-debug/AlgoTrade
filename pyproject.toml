@@ -1,0 +1,35 @@
+[project]
+name = "algotrade"
+version = "0.1.0"
+description = "Low-Latency Event-Driven Algorithmic Trading Platform"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.2.0",
+    "structlog>=24.1.0",
+    "pyyaml>=6.0.1",
+    "fastapi>=0.111.0",
+    "jinja2>=3.1.4",
+    "uvicorn>=0.30.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.4.0",
+    "pyright>=1.1.360",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "ASYNC", "S", "B", "A", "COM", "C4", "DTZ", "T10", "RUF"]
+ignore = ["S101", "A003"]

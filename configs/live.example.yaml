@@ -1,0 +1,25 @@
+# Live Configuration Example
+# RENAME TO configs/live.yaml AND DO NOT COMMIT TO GIT
+# Overrides configs/default.yaml
+
+system_mode: "live"
+live_trading: true
+live_unlock_required: false # Set to false only when manually ready to unlock
+
+exchange:
+  mode: "live"
+  testnet_base_url: "https://api.binance.com"
+  testnet_ws_url: "wss://stream.binance.com:9443/ws"
+
+risk:
+  # Conservative limits for early deployment
+  max_daily_loss: 20.0 # Strict USDT stop limit
+  max_position_notional: 100.0
+  max_order_notional: 50.0
+  max_open_orders: 2
+  max_orders_per_minute: 5
+  max_consecutive_losses: 3
+  min_account_balance: 100.0
+  max_data_staleness_ms: 1000 # Strict staleness check
+  max_exchange_errors: 3
+  max_leverage: 1.0 # Absolutely no leverage

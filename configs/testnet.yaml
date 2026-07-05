@@ -1,0 +1,13 @@
+# Testnet Trading Overrides
+# Extends configs/default.yaml
+
+system_mode: "testnet"
+
+exchange:
+  mode: "testnet"
+
+risk:
+  # Stricter risk boundaries when dealing with exchange API latency
+  max_orders_per_minute: 10
+  max_open_orders: 5
+  max_data_staleness_ms: 3000
