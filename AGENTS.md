@@ -25,3 +25,14 @@ These rules apply to all AI coding agents working on the AlgoTrade project.
 - Default environment must always be `SystemMode.PAPER` or `SystemMode.TESTNET` with `LIVE_TRADING=false`.
 - Never print or log env variables that contain credentials.
 - Ensure that mock adapters are used for unit and integration testing. Real network calls are forbidden in unit tests.
+
+## Agent Context & Operation Rules
+
+- **Read project memory files first**: Before coding, always read `docs/PROJECT_STATE.md`, `docs/SESSION_HANDOFF.md`, `docs/ARCHITECTURE_DECISIONS.md`, and `docs/CURRENT_PHASE.md`.
+- **Do not scan the whole repository by default**: Use `docs/FILE_INDEX.md` to locate target files. Only read necessary files for the task.
+- **Update SESSION_HANDOFF.md & CURRENT_PHASE.md**: At the end of every agent session, update the handoff and phase documents to reflect completed work and next steps.
+- **Strict safety guards**: Never bypass the Risk Engine or the OMS. Direct strategy-to-exchange orders are blocked. Live trading must remain disabled by default.
+- **No Float Math**: Use `Decimal` for all money, quantities, balances, and PnL metrics.
+- **Testing is mandatory**: Never mark a task or phase as complete unless the unit/integration tests pass cleanly.
+- **Never expose secrets**: Redact credentials in logs and never commit API keys or passwords.
+

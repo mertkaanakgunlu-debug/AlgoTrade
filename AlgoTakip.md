@@ -45,4 +45,13 @@ Bu dosya, projenin faz bazlı ilerlemesini ve tamamlanan adımları takip eder.
   - 27 adet pytest unit testi yazıldı ve hepsi başarıyla geçti (%100 yeşil).
   - Ruff ve Pyright statik analiz aşamaları (0 hata) başarıyla tamamlandı.
 - Phase 2'ye başlandı.
+- **Proje Hafızası ve Oturum Devir Altyapısı** kuruldu:
+  - `docs/PROJECT_STATE.md`: Proje hedefleri, stack kararları ve mimari sınırların özeti.
+  - `docs/SESSION_HANDOFF.md`: Mevcut oturum durumu, test sonuçları ve bir sonraki ajana devir notları.
+  - `docs/ARCHITECTURE_DECISIONS.md`: ADR-001'den ADR-007'ye kadar mimari kararların kaydı.
+  - `docs/CURRENT_PHASE.md`: Mevcut fazdaki hedefler ve bir sonraki görev kabul kriterleri.
+  - `docs/FILE_INDEX.md`: Dosya dizini haritası.
+  - `.agents/skills/algotrade-dev/SKILL.md`: Projeye özel Antigravity beceri dosyası.
+  - `AGENTS.md` güncellendi ve kalıcı ajan kuralları eklendi.
+
 
