@@ -35,4 +35,5 @@ These rules apply to all AI coding agents working on the AlgoTrade project.
 - **No Float Math**: Use `Decimal` for all money, quantities, balances, and PnL metrics.
 - **Testing is mandatory**: Never mark a task or phase as complete unless the unit/integration tests pass cleanly.
 - **Never expose secrets**: Redact credentials in logs and never commit API keys or passwords.
+- **"session sonu" trigger**: When the user says "session sonu", the agent must run all tests, verify quality gates (pytest, ruff, pyright), update all context tracking files (`SESSION_HANDOFF.md`, `CURRENT_PHASE.md`, `AlgoTakip.md`), stage and commit changes, and output a concise, copy-pasteable prompt to initialize the next session successfully.
 

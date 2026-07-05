@@ -32,6 +32,8 @@ Do not read the whole repository by default.
 - Do not perform broad refactors unless explicitly requested.
 - Do not modify unrelated modules while completing a task.
 - Update project memory files at the end of every session.
+- **"session sonu" trigger**: When the user requests a handoff by typing "session sonu", execute quality gates (pytest, ruff, pyright), update handoff docs (`SESSION_HANDOFF.md`, `CURRENT_PHASE.md`, `AlgoTakip.md`), commit changes, and provide the exact next-session startup prompt.
+
 
 ## Task Workflow
 
