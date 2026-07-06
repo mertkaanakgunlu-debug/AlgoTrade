@@ -4,7 +4,7 @@
 - **Current Phase**: Phase 3 — Market Data Collector
 - **Completed Phases**: Phase 0 (Repo Setup), Phase 1 (Core Types, Config & Logging), Phase 2 (Event Bus + Storage)
 - **Last Completed Task**: Task 2.3 — NDJSON Event Reader & Replay (implemented in `src/algotrade/storage/reader.py` and `src/algotrade/storage/metadata.py` with tests).
-- **Latest Commit Hash**: `0314409`
+- **Latest Commit Hash**: `b7ca76c`
 - **Git Status**: Clean (`nothing to commit, working tree clean`).
 
 ## Files Created/Modified Recently
