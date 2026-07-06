@@ -22,13 +22,15 @@ Market Data → Event Bus → Strategy → OrderIntent → Risk Engine → OMS �
 ## Completed Phases
 - **Phase 0 — Repository & Safety Foundation**: Directory skeletons, tool config, safety docs, yaml settings template.
 - **Phase 1 — Core Types, Config & Logging**: Common enums, immutable events, clock, safe settings loader, structured logging with secret redaction, and `EventBus` class.
+- **Phase 2 — Event Bus + Storage**: Storage engine implementation (NDJSON event writer, reader, replay, SQLite metadata tracking).
+- **Phase 3 — Market Data Collector**: Live WebSocket client normalization and health monitoring.
 
 ## Current Phase
-- **Phase 2 — Event Bus + Storage**: Storage engine implementation (NDJSON event writer, reader, replay, SQLite metadata tracking).
+- **Phase 4 — Portfolio / Accounting**: Position tracking, realized/unrealized PnL, asset balances, and trade matching.
 
 ## Current Implementation Status
-- Basic skeleton, config, events, logging, clock, and event bus are fully implemented and verified.
-- Tests (27 cases) are 100% green. Ruff and Pyright checks are 100% clean.
+- Basic skeleton, config, events, logging, clock, event bus, storage engine, and normalized live Binance market feed are fully implemented and verified.
+- Tests (44 cases) are 100% green. Ruff and Pyright checks are 100% clean.
 
 ## Chosen Technology Decisions
 - **Python 3.12**: Baseline Python interpreter running under the `uv` toolchain.
@@ -44,15 +46,13 @@ Market Data → Event Bus → Strategy → OrderIntent → Risk Engine → OMS �
 - Stale market data (>5s) rejects order creation.
 
 ## Known Missing Modules (Planned / Not Implemented Yet)
-- `market_data/`: WebSocket connection, parsing, normalization, heartbeat check.
 - `portfolio/`: Position tracking, PnL accounting, balances.
 - `risk/`: Priority-ordered 13-rule evaluator.
 - `oms/`: Order lifecycle FSM, duplicate detector, reconciliation.
 - `execution/`: Paper fill simulator, Binance testnet REST/WS adapter.
 - `backtest/`: Candle/trade loop feed, spread/slippage fill model, backtest reporting.
-- `storage/`: NDJSON file writer, replay reader, SQLite metadata tracking.
 - `monitoring/`: Latency tracker, histograms, queue monitoring.
 - `apps/`: FastAPI dashboard, CLI emergency stop launcher.
 
 ## Current Next Milestone
-Implement date-partitioned storage layer (NDJSON event writer, replay reader, SQLite metadata with schema versioning) to allow capturing and replaying market sessions.
+Implement virtual portfolio manager and position tracker (`portfolio/` package) to support tracking open positions, realized/unrealized PnL, and base/quote asset balances.

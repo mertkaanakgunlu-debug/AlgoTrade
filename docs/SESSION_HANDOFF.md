@@ -1,39 +1,41 @@
 # Session Handoff
 
 ## Overview
-- **Current Phase**: Phase 3 — Market Data Collector
-- **Completed Phases**: Phase 0 (Repo Setup), Phase 1 (Core Types, Config & Logging), Phase 2 (Event Bus + Storage)
-- **Last Completed Task**: Task 2.3 — NDJSON Event Reader & Replay (implemented in `src/algotrade/storage/reader.py` and `src/algotrade/storage/metadata.py` with tests).
-- **Latest Commit Hash**: `b7ca76c`
+- **Current Phase**: Phase 4 — Portfolio / Accounting
+- **Completed Phases**: Phase 0 (Repo Setup), Phase 1 (Core Types, Config & Logging), Phase 2 (Event Bus + Storage), Phase 3 (Market Data Collector)
+- **Last Completed Task**: Task 3.1 — Binance Live WebSocket Client & Normalization (implemented in `src/algotrade/market_data/client.py` and `tests/unit/test_market_data_client.py` with tests).
+- **Latest Commit Hash**: `fd4336c`
 - **Git Status**: Clean (`nothing to commit, working tree clean`).
 
 ## Files Created/Modified Recently
-- `src/algotrade/storage/metadata.py` (SQLite partition metadata database operations)
-- `src/algotrade/storage/writer.py` (NDJSONEventWriter with metadata DB upserting and _event_type serialization)
-- `src/algotrade/storage/reader.py` (NDJSONEventReader and NDJSONEventReplayer)
-- `tests/unit/test_storage.py` (unit tests for MetadataDB, Reader, Replayer, and Writer)
-- `docs/CURRENT_PHASE.md` (updated tasks to Phase 3)
+- `pyproject.toml` (added `websockets` dependency)
+- `uv.lock` (updated dependency locks)
+- `src/algotrade/market_data/client.py` (Binance WebSocket client and event normalization)
+- `tests/unit/test_market_data_client.py` (comprehensive unit tests for websocket client, normalizer, and health check triggers)
+- `docs/CURRENT_PHASE.md` (updated tasks to Phase 4)
+- `docs/PROJECT_STATE.md` (updated completed phases, current phase, status, and milestone)
+- `AlgoTakip.md` (updated logs and milestone progress)
 - `docs/SESSION_HANDOFF.md` (this file)
 
 ## Testing Status
-- **Tests Run**: 35 unit tests executed via `pytest`.
-- **Results**: 35 passed, 0 failed, 0 warnings (100% green).
+- **Tests Run**: 44 unit tests executed via `pytest`.
+- **Results**: 44 passed, 0 failed, 0 warnings (100% green).
 - **Static Analysis**: `ruff check` passes cleanly. `pyright` checks pass cleanly with 0 errors/warnings.
 - **Known Issues**: None.
 
 ## Next Exact Task
-Implement **Task 3.1 — Binance Live WebSocket Client & Normalization** under `src/algotrade/market_data/client.py`.
+Implement **Task 4.1 — Portfolio Manager & Position Tracker** under `src/algotrade/portfolio/manager.py`.
 
-### Task 3.1 Requirements:
-- Connect to Binance live/testnet WS feed (trades, depth snapshots, tickers, and klines).
-- Parse raw incoming JSON feeds and map them to standard system event classes (e.g. `TradeEvent`, `CandleEvent`, `OrderBookSnapshot`, etc.).
-- Maintain connection health checking (heartbeat and drift).
+### Task 4.1 Requirements:
+- Track virtual asset balances across base and quote assets (e.g. BTC and USDT).
+- Maintain open position size and average entry price.
+- Calculate realized and unrealized PnL based on incoming fills and ticker prices.
 
 ## Files to Read First
-1. [settings.py](file:///C:/Users/mertk/Desktop/AlgoTrade/src/algotrade/config/settings.py) (check `ExchangeConfig` and testnet urls)
-2. [market.py](file:///C:/Users/mertk/Desktop/AlgoTrade/src/algotrade/events/market.py) (understand normalization classes)
-3. [system.py](file:///C:/Users/mertk/Desktop/AlgoTrade/src/algotrade/events/system.py) (understand ConnectionStatusEvent and SystemStateEvent)
-4. [bus.py](file:///C:/Users/mertk/Desktop/AlgoTrade/src/algotrade/events/bus.py) (understand EventBus publication)
+1. [settings.py](file:///C:/Users/mertk/Desktop/AlgoTrade/src/algotrade/config/settings.py) (check `RiskConfig` and symbols)
+2. [types.py](file:///C:/Users/mertk/Desktop/AlgoTrade/src/algotrade/common/types.py) (understand order and position states)
+3. [order.py](file:///C:/Users/mertk/Desktop/AlgoTrade/src/algotrade/events/order.py) (understand Emir and Fills events)
+4. [bus.py](file:///C:/Users/mertk/Desktop/AlgoTrade/src/algotrade/events/bus.py) (for subscribing to execution reports and fills)
 
 ## Files to Avoid Reading
 - `.venv/`

@@ -9,7 +9,7 @@ Bu dosya, projenin faz bazlı ilerlemesini ve tamamlanan adımları takip eder.
 | **Phase 0** | Repo, Güvenlik Kuralları & Config Şablonları | [x] Tamamlandı | 2026-07-06 | Repo yapısı, CLAUDE.md, AGENTS.md, README.md, .env.example, .gitattributes ve git init tamamlandı. |
 | **Phase 1** | Core Tipler, Config & Logging | [x] Tamamlandı | 2026-07-06 | Pydantic modelleri, Decimal araçları, config loader (YAML/env overrides/safety guards), structured logging (redactor/setup), ve event bus yazıldı. |
 | **Phase 2** | Event Bus + Storage | [x] Tamamlandı | 2026-07-06 | Event bus ve storage (writer, reader, replay, metadata DB) tamamlandı. |
-| **Phase 3** | Market Data Collector | [/] İlerliyor | 2026-07-06 | WebSocket feeds normalization, heartbeat. |
+| **Phase 3** | Market Data Collector | [x] Tamamlandı | 2026-07-06 | WebSocket feeds normalization, heartbeat, drift checks and reconnect limits. |
 | **Phase 4** | Portfolio / Accounting | [ ] Beklemede | | |
 | **Phase 5** | Risk Engine v1 | [ ] Beklemede | | |
 | **Phase 6** | OMS v1 | [ ] Beklemede | | |
@@ -67,5 +67,13 @@ Bu dosya, projenin faz bazlı ilerlemesini ve tamamlanan adımları takip eder.
   - Eventlerin `created_ts` bilgisine göre sıralanarak EventBus'a kronolojik aralıklarla (hız çarpanı desteği ile) ya da en yüksek hızda (fast-forward) tekrar oynatılabilmesi (replay) sağlandı.
   - `tests/unit/test_storage.py` içindeki tüm unit testler güncellendi ve genişletildi.
   - Phase 2 (Event Bus + Storage) %100 başarıyla tamamlandı.
-
-
+- **Task 3.1 (Binance Live WebSocket Client & Normalization)** tamamlandı:
+  - `src/algotrade/market_data/client.py` altında `BinanceMarketDataClient` sınıfı sıfırdan implemente edildi.
+  - Binance WebSocket API (Live & Testnet) bağlantısı, combined stream formatı (`/stream?streams=`) kullanılarak sağlandı.
+  - Raw JSON mesajları (`trade`, `24hrTicker`, `kline`, `depthUpdate`, `depth20` snapshot) standart sistem olay sınıflarına (`TradeEvent`, `TickerEvent`, `CandleEvent`, `OrderBookDelta`, `OrderBookSnapshot`) parse edilip normalleştirildi ve `EventBus`'a publish edildi.
+  - Bağlantı sağlık kontrolü (`heartbeat`) mekanizması eklenerek, `max_data_staleness_ms` (5s) süresince veri gelmemesi durumunda otomatik yeniden bağlanma tetiklendi.
+  - Sunucu saat farkı (`clock drift`) kontrolü eklenerek, yüksek fark (>5s) durumunda sistem modunun `SystemMode.HALTED` konumuna geçmesi sağlandı.
+  - Yeniden bağlanma sınırları (`max_exchange_errors`) aşıldığında sistem modu `SystemMode.HALTED` konumuna geçirilerek güvenlik sınırı korundu.
+  - `tests/unit/test_market_data_client.py` altında 9 adet kapsamlı unit test yazıldı ve hepsi başarıyla geçti (%100 yeşil).
+  - Ruff ve Pyright statik analiz aşamaları (0 hata) başarıyla tamamlandı.
+  - Phase 3 (Market Data Collector) %100 başarıyla tamamlandı.
