@@ -8,8 +8,8 @@ Bu dosya, projenin faz bazlı ilerlemesini ve tamamlanan adımları takip eder.
 |---|---|---|---|---|
 | **Phase 0** | Repo, Güvenlik Kuralları & Config Şablonları | [x] Tamamlandı | 2026-07-06 | Repo yapısı, CLAUDE.md, AGENTS.md, README.md, .env.example, .gitattributes ve git init tamamlandı. |
 | **Phase 1** | Core Tipler, Config & Logging | [x] Tamamlandı | 2026-07-06 | Pydantic modelleri, Decimal araçları, config loader (YAML/env overrides/safety guards), structured logging (redactor/setup), ve event bus yazıldı. |
-| **Phase 2** | Event Bus + Storage | [/] İlerliyor | 2026-07-06 | Event bus (asyncio.Queue) ve NDJSON Event Writer tamamlandı. |
-| **Phase 3** | Market Data Collector | [ ] Beklemede | | |
+| **Phase 2** | Event Bus + Storage | [x] Tamamlandı | 2026-07-06 | Event bus ve storage (writer, reader, replay, metadata DB) tamamlandı. |
+| **Phase 3** | Market Data Collector | [/] İlerliyor | 2026-07-06 | WebSocket feeds normalization, heartbeat. |
 | **Phase 4** | Portfolio / Accounting | [ ] Beklemede | | |
 | **Phase 5** | Risk Engine v1 | [ ] Beklemede | | |
 | **Phase 6** | OMS v1 | [ ] Beklemede | | |
@@ -60,5 +60,12 @@ Bu dosya, projenin faz bazlı ilerlemesini ve tamamlanan adımları takip eder.
   - Sistem durdurulduğunda ara bellekte kalan verilerin tamamını diske yazan (draining) yapı kuruldu.
   - Disk hatalarına karşı dayanıklılık (resilience) sağlandı.
   - `tests/unit/test_storage.py` ile unit test kapsamı sağlandı.
+- **Task 2.3 (NDJSON Event Reader & Replay)** tamamlandı:
+  - `src/algotrade/storage/metadata.py` altında SQLite tabanlı partition takip veri tabanı (`MetadataDB`) kuruldu. Dosya yolu, exchange, symbol, date, event_count, min/max event timestamps bilgileri saklanır hale getirildi.
+  - `src/algotrade/storage/reader.py` altında `NDJSONEventReader` ve `NDJSONEventReplayer` sınıfları implemente edildi.
+  - `_event_type` metadata alanı kullanılarak BaseEvent alt sınıfları dinamik ve doğru şekilde deserialize edildi.
+  - Eventlerin `created_ts` bilgisine göre sıralanarak EventBus'a kronolojik aralıklarla (hız çarpanı desteği ile) ya da en yüksek hızda (fast-forward) tekrar oynatılabilmesi (replay) sağlandı.
+  - `tests/unit/test_storage.py` içindeki tüm unit testler güncellendi ve genişletildi.
+  - Phase 2 (Event Bus + Storage) %100 başarıyla tamamlandı.
 
 

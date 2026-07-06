@@ -1,10 +1,13 @@
 import asyncio
+import json
 from pathlib import Path
+from typing import Any
 
 import structlog
 
 from algotrade.events.base import BaseEvent
 from algotrade.events.bus import EventBus
+from algotrade.storage.metadata import MetadataDB
 
 logger = structlog.get_logger()
 
@@ -26,13 +29,15 @@ class NDJSONEventWriter:
         data_dir: str = "data",
         flush_interval: float = 1.0,
         queue_max_size: int = 10000,
+        metadata_db: MetadataDB | None = None,
     ) -> None:
         self.event_bus = event_bus
         self.data_dir = data_dir
         self.flush_interval = flush_interval
         self.queue_max_size = queue_max_size
+        self.metadata_db = metadata_db
 
-        self._buffer: dict[str, list[str]] = {}
+        self._buffer: dict[str, list[tuple[str, Any]]] = {}  # Map path_str -> list of (json_str, created_ts)
         self._queue: asyncio.Queue[BaseEvent] | None = None
         self._consume_task: asyncio.Task[None] | None = None
         self._flush_task: asyncio.Task[None] | None = None
@@ -110,7 +115,10 @@ class NDJSONEventWriter:
     def _write_to_buffer(self, event: BaseEvent) -> None:
         """Serialize event and append to internal path-based buffer."""
         try:
-            event_json = event.model_dump_json()
+            # Load raw json from event and enrich with _event_type metadata
+            data = json.loads(event.model_dump_json())
+            data["_event_type"] = type(event).__name__
+            event_json = json.dumps(data) + "\n"
         except Exception as e:
             logger.error(
                 "storage_writer_serialization_failed",
@@ -124,7 +132,7 @@ class NDJSONEventWriter:
 
         if path_str not in self._buffer:
             self._buffer[path_str] = []
-        self._buffer[path_str].append(event_json + "\n")
+        self._buffer[path_str].append((event_json, event.created_ts))
 
     def _get_target_path(self, event: BaseEvent) -> Path:
         """Compute the partitioning path for an event."""
@@ -138,6 +146,19 @@ class NDJSONEventWriter:
 
         return Path(self.data_dir) / "system" / f"{date_str}.ndjson"
 
+    def _parse_path_parts(self, path: Path) -> tuple[str | None, str | None, str]:
+        """Extract exchange, symbol and date components from a partition path."""
+        parts = path.parts
+        date_str = path.stem
+
+        if "normalized" in parts:
+            idx = parts.index("normalized")
+            exchange = parts[idx + 1]
+            symbol = parts[idx + 2]
+            return exchange, symbol, date_str
+
+        return None, None, date_str
+
     async def flush(self) -> None:
         """Flush all buffered events to their respective files."""
         async with self._flush_lock:
@@ -148,10 +169,27 @@ class NDJSONEventWriter:
             buffer_copy = self._buffer
             self._buffer = {}
 
-            for path_str, lines in buffer_copy.items():
+            for path_str, items in buffer_copy.items():
+                lines = [item[0] for item in items]
+                timestamps = [item[1] for item in items]
+
                 try:
                     path = Path(path_str)
                     await asyncio.to_thread(self._write_lines_to_file, path, lines)
+
+                    # Update metadata db if present
+                    if self.metadata_db:
+                        exchange, symbol, date_str = self._parse_path_parts(path)
+                        await asyncio.to_thread(
+                            self.metadata_db.upsert_partition,
+                            file_path=path_str,
+                            exchange=exchange,
+                            symbol=symbol,
+                            date_str=date_str,
+                            add_event_count=len(items),
+                            batch_min_ts=min(timestamps),
+                            batch_max_ts=max(timestamps),
+                        )
                 except Exception as e:
                     logger.error(
                         "storage_writer_flush_failed",
